@@ -1,0 +1,6 @@
+kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}{" | "}{.metadata.name}{" | "}{.spec.serviceAccountName}{" | "}{range $i, $v := .spec.serviceAccountName}{end}{"\n"}{end}' | while IFS="|" read ns pod sa; do
+  role=$(kubectl get sa $sa -n $ns -o jsonpath='{.metadata.annotations.eks\.amazonaws\.com/role-arn}' 2>/dev/null)
+  echo "$ns | $pod | $sa | $role"
+done
+
+
