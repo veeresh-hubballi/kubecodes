@@ -4,3 +4,4 @@ kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}{" | "}{.
 done
 
 
+kubectl get pod <pod-name> -n <namespace> -o jsonpath='{.spec.serviceAccountName}'
